@@ -1,0 +1,6 @@
+{
+  "name": "ComplianceLink",
+  "description": "A high-integrity platform for NJ fire protection companies to log test systems, upload inspection reports, and generate printable QR code stickers/decals for equipment panels. Fire inspectors scan decals to instantly review compliance histories.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
