@@ -24,7 +24,7 @@ async function run(event: any, context: any) {
   let stage = 'credentials';
   let stagedKeys: string[] = [];
   try { if (event.blobs) connectLambda(event); } catch { /* modern runtime supplies context */ }
-  const store = () => getStore({name:'compliancelink-report-files', consistency:'strong'});
+  const store = () => getStore({name:'compliancelink-report-files', consistency:'eventual'});
   const auth = () => {
     const token = (event.headers?.authorization || event.headers?.Authorization || '').replace(/^Bearer /i,'');
     const claims = jwt.verify(token, process.env.JWT_SECRET!) as any;
