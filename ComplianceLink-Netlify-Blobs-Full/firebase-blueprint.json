@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "Company": {
+      "title": "FireCompany",
+      "description": "Licensed New Jersey fire protection and life safety contractor company.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique company identifier."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Official legal name of the fire safety testing contractor agency.",
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "description": "Contractor administrative contact email.",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Dispatch or contractor contact phone number.",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical headquarters address of contractor.",
+          "maxLength": 200
+        },
+        "licenseInfo": {
+          "type": "object",
+          "description": "New Jersey Division of Fire Safety licenses held."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of registration."
+        }
+      },
+      "required": ["id", "companyName", "email"]
+    },
+    "AlarmPanel": {
+      "title": "AlarmPanelActive",
+      "description": "Equipment panel or life safety suppression system with QR compliance decal.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique Decal ID (e.g. NJ-AL-123456 or PANEL-ID)."
+        },
+        "buildingName": {
+          "type": "string",
+          "description": "Premises or commercial building name.",
+          "maxLength": 160
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address of protected facility.",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "description": "Municipality in New Jersey.",
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "ZIP code.",
+          "maxLength": 20
+        },
+        "systemType": {
+          "type": "string",
+          "description": "Category of fire suppression or alarm equipment.",
+          "enum": ["fire_alarm", "sprinkler", "kitchen_suppression", "commercial_hood"]
+        },
+        "floorLocation": {
+          "type": "string",
+          "description": "Exact equipment location in facility.",
+          "maxLength": 160
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "Panel hardware manufacturer.",
+          "maxLength": 80
+        },
+        "modelNumber": {
+          "type": "string",
+          "description": "Hardware model number.",
+          "maxLength": 80
+        },
+        "createdByCompanyId": {
+          "type": "string",
+          "description": "ID of registered contractor that installed/maintains this decal."
+        },
+        "createdByCompanyName": {
+          "type": "string",
+          "description": "Name of registered contractor."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when decal was registered."
+        }
+      },
+      "required": ["id", "buildingName", "address", "city", "postalCode", "systemType"]
+    },
+    "InspectionReport": {
+      "title": "InspectionReport",
+      "description": "Periodic inspection, test, or maintenance report record under N.J.A.C. 5:70.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique report identification hash/ID."
+        },
+        "panelId": {
+          "type": "string",
+          "description": "Decal ID of tested system."
+        },
+        "companyId": {
+          "type": "string",
+          "description": "Company that performed the test."
+        },
+        "testDate": {
+          "type": "string",
+          "description": "Date of inspection (YYYY-MM-DD)."
+        },
+        "testType": {
+          "type": "string",
+          "description": "Inspection interval.",
+          "enum": ["annual", "semi_annual", "quarterly", "reinspection", "initial_acceptance"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Regulatory compliance determination.",
+          "enum": ["compliantly_passed", "compliant_with_deficiencies", "non_compliant_failed"]
+        },
+        "inspectorName": {
+          "type": "string",
+          "description": "Full name of certified technician who performed test.",
+          "maxLength": 100
+        },
+        "licenseNumber": {
+          "type": "string",
+          "description": "Technician state credential number.",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "description": "Inspection deficiency or operational notes.",
+          "maxLength": 2000
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Stored file name."
+        },
+        "originalFileName": {
+          "type": "string",
+          "description": "Original PDF upload file name."
+        },
+        "fileSize": {
+          "type": "number",
+          "description": "File size in bytes."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type (e.g. application/pdf)."
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "ISO timestamp of filing."
+        }
+      },
+      "required": ["id", "panelId", "testDate", "testType", "status", "inspectorName", "licenseNumber"]
+    },
+    "AhjOfficial": {
+      "title": "AhjOfficial",
+      "description": "Municipal Bureau of Fire Prevention AHJ official or Fire Marshal.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Official identifier."
+        },
+        "departmentName": {
+          "type": "string",
+          "description": "e.g. Stafford Township Bureau of Fire Prevention.",
+          "maxLength": 120
+        },
+        "officerName": {
+          "type": "string",
+          "description": "Name of fire official.",
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "description": "Rank or title.",
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "description": "Official municipality fire prevention email.",
+          "maxLength": 120
+        },
+        "jurisdictionCode": {
+          "type": "string",
+          "description": "State DFS jurisdiction code.",
+          "maxLength": 40
+        },
+        "phone": {
+          "type": "string",
+          "description": "Department office phone.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Registration date."
+        }
+      },
+      "required": ["id", "departmentName", "officerName", "email"]
+    }
+  },
+  "firestore": {
+    "/companies/{companyId}": {
+      "schema": "Company",
+      "description": "Directory of licensed fire safety contractor organizations."
+    },
+    "/panels/{panelId}": {
+      "schema": "AlarmPanel",
+      "description": "Equipment panels and suppression systems tagged with QR decals."
+    },
+    "/reports/{reportId}": {
+      "schema": "InspectionReport",
+      "description": "Official fire safety inspection and test records."
+    },
+    "/officials/{officialId}": {
+      "schema": "AhjOfficial",
+      "description": "Bureau of Fire Prevention AHJ personnel directory."
+    }
+  }
+}

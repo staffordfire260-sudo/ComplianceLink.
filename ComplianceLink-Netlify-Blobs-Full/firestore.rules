@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== COMPANIES ====================
+    match /companies/{companyId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // ==================== PANELS / SYSTEMS ====================
+    match /panels/{panelId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // ==================== INSPECTION REPORTS ====================
+    match /reports/{reportId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // ==================== AHJ OFFICIALS ====================
+    match /officials/{officialId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
